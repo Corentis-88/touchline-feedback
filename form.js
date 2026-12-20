@@ -1,5 +1,7 @@
 'use strict'
 const $=id=>document.getElementById(id),form=$('survey')
+const build=new URLSearchParams(location.search).get('build')==='146'?'R146':'R145'
+$('edition').textContent=build
 const via=location.hash==='#full-time'?'End of ten games':'Open survey link'
 const story=['Getting started','On the pitch','Life at the club','Your words · optional']
 const tabs=story.map((title,i)=>{
@@ -47,7 +49,7 @@ $('next').onclick=()=>{if(valid(page))show(page+1)}
 $('back').onclick=()=>show(page-1)
 const receipt=crypto.randomUUID().split('-')[0].toUpperCase()
 function answers(){
- const data={Build:'Touchline R145',Route:via,Reference:receipt}
+ const data={Build:'Touchline '+build,Route:via,Reference:receipt}
  document.querySelectorAll('fieldset').forEach((b,i)=>{
   const q=String(i+1).padStart(2,'0')+' '+survey[i][0]
   data[q]=b.querySelector('input:checked,textarea')?.value.trim()||'—'
@@ -65,7 +67,7 @@ form.onsubmit=async e=>{
  for(let i=0;i<3;i++)if(!valid(i))return
  const body=answers()
  const post={message:Object.entries(body).map(([key,value])=>key+'  —  '+value).join('\n\n')}
- post._subject='Touchline R145 | '+via+' | '+body['01 '+survey[0][0]].replace('–','-').replace('’',"'")+' | '+receipt
+ post._subject='Touchline '+build+' | '+via+' | '+body['01 '+survey[0][0]].replace('–','-').replace('’',"'")+' | '+receipt
  waiting=true
  $('back').disabled=$('finish').disabled=true
  form.querySelectorAll('textarea').forEach(t=>t.readOnly=true)
