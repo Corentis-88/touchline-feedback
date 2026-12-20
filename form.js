@@ -64,17 +64,17 @@ form.onsubmit=async e=>{
  if(page!==3||waiting||sent)return
  for(let i=0;i<3;i++)if(!valid(i))return
  const body=answers()
- body._template='table'
- body._subject='Touchline R145 | '+via+' | '+body['01 '+survey[0][0]]+' | '+receipt
+ const post={message:Object.entries(body).map(([key,value])=>key+'  —  '+value).join('\n\n')}
+ post._subject='Touchline R145 | '+via+' | '+body['01 '+survey[0][0]].replace('–','-').replace('’',"'")+' | '+receipt
  waiting=true
  $('back').disabled=$('finish').disabled=true
  form.querySelectorAll('textarea').forEach(t=>t.readOnly=true)
  $('status').textContent='Sending feedback…';$('help').hidden=false
  const controller=new AbortController()
- const timer=setTimeout(()=>controller.abort(),135000)
- const slow=setTimeout(()=>{$('copy').hidden=false;$('status').textContent='Still waiting for confirmation. You can save a copy below.'},12000)
+ const timer=setTimeout(()=>controller.abort(),155000)
+ const slow=setTimeout(()=>{$('copy').hidden=false;$('status').textContent='Delivery can take a minute. Please keep this tab open. You can save a copy below.'},8000)
  try{
-  const r=await fetch('https://formsubmit.co/ajax/85e3af472c8a22e7dd43630f18a57e23',{method:'POST',headers:{Accept:'application/json'},body:new URLSearchParams(body),signal:controller.signal,credentials:'omit'})
+  const r=await fetch('https://formsubmit.co/ajax/85e3af472c8a22e7dd43630f18a57e23',{method:'POST',headers:{Accept:'application/json'},body:new URLSearchParams(post),signal:controller.signal,credentials:'omit'})
   if(!r.ok)throw Error()
   const info=await r.json()
   if(String(info.success)!=='true'||/activat|confirm your email/i.test(info.message||''))throw Error()
