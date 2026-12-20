@@ -1,1 +1,33 @@
-Touchline | Ten Games. Player feedback will open with the Windows tester build.
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://formsubmit.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#09171d">
+<title>Touchline • Player feedback</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="questions.js"></script><script defer src="form.js"></script>
+</head>
+<body>
+<header><strong>TOUCHLINE</strong><span> TEN GAMES &nbsp; / &nbsp; R145</span></header>
+<main>
+<div id="review">
+<div class="kicker" id="route">Player feedback</div>
+<h1>How did <em>it feel?</em></h1>
+<p>Whether you played for five minutes or managed all ten, tell us what worked and where we lost you. Pick one answer for each of the 15 quick questions. The last five are optional.</p>
+<p class="privacy">No name or email needed. Please leave out personal details. Your answers and which link you used go privately to the Touchline team by email via <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">FormSubmit</a>. No save files or system details are collected by the game for this survey.</p>
+<noscript>Enable JavaScript to fill out this form.</noscript>
+<form id="survey" hidden>
+<div class="progress"><span id="stage" role="status"></span><progress max="4" value="1" aria-label="Survey progress"></progress></div>
+<div id="pages"></div>
+<p id="status" role="alert"></p>
+<footer><button id="back" type="button">Back</button><button id="next" type="button">Next →</button><button id="finish" type="submit" hidden>Send feedback →</button></footer>
+<p id="help" hidden>Keep this page open. If delivery fails, you can save a copy.</p>
+<button id="copy" type="button" hidden>Save answers as text</button>
+</form></div>
+<section id="sent" hidden><div class="kicker">Feedback sent</div><h1 tabindex="-1">Thank <em>you.</em></h1><p>We’ll use your feedback to decide what to work on next. You can close this tab and return to Touchline.</p></section>
+</main>
+</body></html>

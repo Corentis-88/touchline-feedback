@@ -1,0 +1,22 @@
+const survey = [
+  ["How far did you get in one career?", ["Couldn’t launch", "Before kick-off", "1–2 matches", "3–5 matches", "6–9 matches", "All 10 matches"]],
+  ["Which club did you manage?", ["Stockport Town", "Manchester Blue", "Manchester Red", "Didn’t choose"]],
+  ["How did you start?", ["Normal", "Draft", "Tried both", "Didn’t reach this"]],
+  ["How easy was it to get from the ZIP to your first kick-off?", ["Very easy", "Fairly easy", "A bit fiddly", "Very difficult", "Couldn’t get there"]],
+  ["How did the game run on your PC?", ["Smooth 3D", "Some stutter in 3D", "Very slow 3D", "2D worked well", "2D struggled", "Crashed or froze", "Didn’t see a match"]],
+  ["How easy was it to pick your XI and bench?", ["Very easy", "Fairly easy", "A bit fiddly", "Very difficult", "Didn’t try"]],
+  ["How often could you see your tactical changes taking effect on the pitch?", ["Usually", "Sometimes", "Rarely", "Never", "Didn’t change tactics"]],
+  ["How believable was the football you watched?", ["Very believable", "Mostly believable", "Mixed", "Rarely believable", "Didn’t watch"]],
+  ["Which part of the match most needs work?", ["Attacking variety", "Defending and tackles", "Goalkeepers", "Scorelines", "Movement and contact", "Camera and replays", "Nothing stood out", "Didn’t watch"]],
+  ["Which best describes the pre-match show?", ["I looked forward to it", "Worth hearing sometimes", "Became repetitive", "Didn’t sound natural", "Skipped or didn’t hear it"]],
+  ["How well did the commentary fit the action?", ["Really well", "Usually matched", "Often repeated itself", "Calls were late or wrong", "Didn’t hear it"]],
+  ["Which part of running the club did you enjoy most?", ["Drafting players", "Tactics and selection", "Player conversations", "Kits and marketing", "Staff and training", "Fans and interviews", "Recruitment", "None yet"]],
+  ["Did your conversations with players change who you picked?", ["Often", "Sometimes", "No", "I couldn’t see the effect", "Didn’t reach one"]],
+  ["How well did supporters and journalists remember your decisions?", ["Very well", "Sometimes", "Felt generic", "Got facts wrong", "Didn’t reach this"]],
+  ["If there were another ten matches, would you keep playing?", ["Definitely", "Probably", "Unsure", "Probably not", "Definitely not"]],
+  ["What moment stuck with you most, and why?", "A player, decision or passage of play…"],
+  ["Where did you get stuck or feel like stopping?", "If you stopped early, what happened just before you left?"],
+  ["What did you see or hear during a match that felt wrong?", "A particular tackle, call, goal or camera angle…"],
+  ["Did you hit a bug or a performance problem?", "What did you do, what happened and what did you expect? PC type helps if you know it."],
+  ["What ideas do you have that can improve the game?", "What would make you want to start another career?"]
+];
