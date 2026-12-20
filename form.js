@@ -69,12 +69,12 @@ form.onsubmit=async e=>{
  waiting=true
  $('back').disabled=$('finish').disabled=true
  form.querySelectorAll('textarea').forEach(t=>t.readOnly=true)
- $('status').textContent='Sending feedback…';$('help').hidden=false
+ $('status').textContent='Sending… You can switch back to Touchline.';$('help').hidden=false
  const controller=new AbortController()
  const timer=setTimeout(()=>controller.abort(),155000)
- const slow=setTimeout(()=>{$('copy').hidden=false;$('status').textContent='Delivery can take a minute. Please keep this tab open. You can save a copy below.'},8000)
+ const slow=setTimeout(()=>{$('copy').hidden=false;$('status').textContent='You can return to the game now. Keep this tab open for confirmation or save a copy below.'},3500)
  try{
-  const r=await fetch('https://formsubmit.co/ajax/85e3af472c8a22e7dd43630f18a57e23',{method:'POST',headers:{Accept:'application/json'},body:new URLSearchParams(post),signal:controller.signal,credentials:'omit'})
+  const r=await fetch('https://formsubmit.co/ajax/85e3af472c8a22e7dd43630f18a57e23',{method:'POST',headers:{Accept:'application/json'},body:new URLSearchParams(post),signal:controller.signal,credentials:'omit',keepalive:true})
   if(!r.ok)throw Error()
   const info=await r.json()
   if(String(info.success)!=='true'||/activat|confirm your email/i.test(info.message||''))throw Error()
